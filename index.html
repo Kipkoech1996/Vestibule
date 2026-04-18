@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Visitor Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="grid-overlay"></div>
+
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-mark">◈</span>
+      <span class="logo-text">VESTIBULE</span>
+    </div>
+    <nav class="header-nav">
+      <a href="#register" class="nav-link active" data-tab="register">Register</a>
+      <a href="#visitors" class="nav-link" data-tab="visitors">Visitors Log</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- REGISTER PANEL -->
+    <section id="register" class="panel active">
+      <div class="panel-inner">
+        <div class="panel-left">
+          <div class="panel-label">001 — ENTRY FORM</div>
+          <h1 class="panel-title">Sign<br><em>yourself</em><br>in.</h1>
+          <p class="panel-sub">All visitors must register before proceeding. Your details are securely stored and time-stamped on arrival.</p>
+          <div class="decorative-block">
+            <div class="db-line"></div>
+            <div class="db-dot"></div>
+            <div class="db-line short"></div>
+          </div>
+        </div>
+
+        <div class="panel-right">
+          <form id="registrationForm" class="reg-form" novalidate>
+
+            <div class="form-row two-col">
+              <div class="field-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" name="firstName" placeholder="Ada" required />
+                <span class="field-error"></span>
+              </div>
+              <div class="field-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="lastName" placeholder="Lovelace" required />
+                <span class="field-error"></span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="ada@example.com" required />
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+1 555 000 0000" />
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="company">Company / Organization</label>
+              <input type="text" id="company" name="company" placeholder="Analytical Engine Co." />
+            </div>
+
+            <div class="field-group">
+              <label for="purpose">Purpose of Visit</label>
+              <select id="purpose" name="purpose" required>
+                <option value="" disabled selected>Select a reason…</option>
+                <option value="meeting">Meeting</option>
+                <option value="interview">Interview</option>
+                <option value="delivery">Delivery</option>
+                <option value="maintenance">Maintenance</option>
+                <option value="tour">Tour / Visit</option>
+                <option value="other">Other</option>
+              </select>
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="host">Host / Person to See</label>
+              <input type="text" id="host" name="host" placeholder="Charles Babbage" />
+            </div>
+
+            <div class="field-group">
+              <label for="notes">Additional Notes <span class="optional">(optional)</span></label>
+              <textarea id="notes" name="notes" rows="3" placeholder="Any relevant information…"></textarea>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="submit-btn" id="submitBtn">
+                <span class="btn-text">Register Arrival</span>
+                <span class="btn-icon">→</span>
+                <span class="btn-spinner" hidden>◌</span>
+              </button>
+            </div>
+
+          </form>
+
+          <div id="successMessage" class="success-msg" hidden>
+            <div class="success-icon">✓</div>
+            <h2>Welcome aboard.</h2>
+            <p>Your visit has been logged. Please proceed to reception.</p>
+            <div class="visit-id" id="visitId"></div>
+            <button class="reset-btn" id="resetBtn">Register Another Visitor</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- VISITORS LOG PANEL -->
+    <section id="visitors" class="panel">
+      <div class="panel-inner">
+        <div class="log-header">
+          <div>
+            <div class="panel-label">002 — VISITOR LOG</div>
+            <h2 class="log-title">Today's <em>Arrivals</em></h2>
+          </div>
+          <div class="log-controls">
+            <input type="search" id="searchInput" placeholder="Search visitors…" class="search-input"/>
+            <button class="refresh-btn" id="refreshBtn" title="Refresh">↻</button>
+          </div>
+        </div>
+
+        <div class="stats-bar" id="statsBar">
+          <div class="stat"><span class="stat-num" id="totalCount">—</span><span class="stat-label">Total Today</span></div>
+          <div class="stat"><span class="stat-num" id="purposeCount">—</span><span class="stat-label">Meetings</span></div>
+          <div class="stat"><span class="stat-num" id="lastHour">—</span><span class="stat-label">Last Hour</span></div>
+        </div>
+
+        <div id="visitorsTable" class="table-wrap">
+          <div class="loading-state" id="loadingState">
+            <div class="loader"></div>
+            <p>Fetching visitor records…</p>
+          </div>
+          <div id="emptyState" class="empty-state" hidden>
+            <span class="empty-icon">◎</span>
+            <p>No visitors registered yet today.</p>
+          </div>
+          <table id="visitorTable" hidden>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Company</th>
+                <th>Purpose</th>
+                <th>Host</th>
+                <th>Time</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="visitorTableBody"></tbody>
+          </table>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>VESTIBULE © <span id="year"></span></span>
+    <span>Powered by Netlify DB</span>
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

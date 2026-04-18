@@ -1,0 +1,12 @@
+{
+  "name": "visitor-registration",
+  "version": "1.0.0",
+  "description": "Visitor registration system powered by Netlify DB",
+  "type": "module",
+  "dependencies": {
+    "@netlify/neon": "^0.2.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
